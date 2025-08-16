@@ -1,0 +1,904 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sam Fit Gym - باشگاه اختصاصی</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* استایل‌های عمومی */
+    :root {
+      --primary: #d4af37;
+      --secondary: #00ff90;
+      --dark: #0d0d0d;
+      --light: #f5f5f5;
+      --gray: #333;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: var(--dark);
+      color: var(--light);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    section {
+      padding: 60px 0;
+    }
+    
+    h1, h2, h3 {
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    
+    p {
+      margin-bottom: 15px;
+    }
+    
+    a {
+      text-decoration: none;
+      color: var(--secondary);
+      transition: all 0.3s ease;
+    }
+    
+    a:hover {
+      color: var(--primary);
+    }
+    
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--primary), #ffd700);
+      color: #000;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .btn:hover {
+      background: linear-gradient(90deg, #ffd700, #e6c200);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+    
+    /* نوار ناوبری */
+    header {
+      background-color: rgba(13, 13, 13, 0.9);
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(10px);
+    }
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .logo span {
+      color: var(--secondary);
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+    
+    .nav-links li {
+      margin-right: 30px;
+    }
+    
+    .nav-links a {
+      color: var(--light);
+      font-weight: 500;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .mobile-menu {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+    /* بخش هیرو */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      padding-top: 80px;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease;
+    }
+    
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      animation: fadeInUp 1s ease;
+    }
+    
+    /* بخش پلن‌ها */
+    .plans {
+      background-color: #111;
+    }
+    
+    .plans-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    
+    .plan {
+      background: linear-gradient(160deg, #1a1a1a, #000);
+      border: 1px solid var(--primary);
+      border-radius: 18px;
+      padding: 25px 20px;
+      width: 310px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+    
+    .plan:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(212,175,55,0.4);
+    }
+    
+    .plan h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ffd700;
+    }
+    
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 15px 0;
+      color: #fff;
+    }
+    
+    .plan .btn {
+      width: 80%;
+      margin: 10px auto;
+    }
+    
+    .details {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(212,175,55,0.3);
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 15px;
+      text-align: right;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #ccc;
+    }
+    
+    .details p {
+      margin: 4px 0;
+    }
+    
+    .badge {
+      position: absolute;
+      top: -14px;
+      right: 50%;
+      transform: translateX(50%);
+      background: linear-gradient(90deg, var(--primary), #ffd700);
+      color: #000;
+      padding: 5px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    }
+    
+    /* بخش مربیان */
+    .trainers {
+      background: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+      background-attachment: fixed;
+      position: relative;
+    }
+    
+    .trainers::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+    
+    .trainers .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .trainer-card {
+      background: rgba(30, 30, 30, 0.4);
+      border-radius: 15px;
+      padding: 20px;
+      width: 350px;
+      max-width: 90%;
+      margin: 40px auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s;
+      opacity: 1;
+      transform: scale(1);
+      animation: fadeIn 0.6s ease;
+    }
+    
+    .trainer-card.hidden {
+      animation: fadeOut 0.6s ease forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-30px) scale(0.9); }
+    }
+    
+    .trainer-card img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid var(--primary);
+    }
+    
+    .trainer-name {
+      font-size: 22px;
+      margin: 10px 0;
+      font-weight: bold;
+      color: var(--secondary);
+    }
+    
+    .trainer-info {
+      text-align: right;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    
+    .trainer-info ul {
+      margin: 0;
+      padding-right: 20px;
+      list-style-type: none;
+    }
+    
+    .trainer-info li {
+      margin-bottom: 10px;
+      position: relative;
+      padding-right: 20px;
+    }
+    
+    .trainer-info li::before {
+      content: "•";
+      color: var(--primary);
+      position: absolute;
+      right: 0;
+    }
+    
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+    }
+    
+    .nav-buttons button {
+      background: rgba(0, 255, 144, 0.8);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      backdrop-filter: blur(5px);
+      font-family: 'Vazirmatn';
+    }
+    
+    .nav-buttons button:hover {
+      background: rgba(0, 204, 112, 0.9);
+    }
+    
+    /* بخش خدمات */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .service-card {
+      background: #1a1a1a;
+      border-radius: 15px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      text-align: center;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+    
+    .service-icon {
+      font-size: 50px;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    
+    .service-card h3 {
+      color: var(--secondary);
+      margin-bottom: 15px;
+    }
+    
+    /* بخش تماس */
+    .contact {
+      background-color: #111;
+    }
+    
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+    
+    .contact-info {
+      background: rgba(30, 30, 30, 0.7);
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    
+    .contact-info h3 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .contact-icon {
+      font-size: 20px;
+      color: var(--secondary);
+      margin-left: 15px;
+    }
+    
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #fff;
+      font-family: 'Vazirmatn';
+    }
+    
+    .contact-form textarea {
+      height: 150px;
+      resize: vertical;
+    }
+    
+    /* فوتر */
+    footer {
+      background-color: #000;
+      padding: 50px 0 20px;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-column h3 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: #ccc;
+      transition: all 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary);
+      padding-right: 5px;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: #333;
+      border-radius: 50%;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background-color: var(--primary);
+      color: #000;
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #333;
+      color: #777;
+      font-size: 14px;
+    }
+    
+    /* انیمیشن‌ها */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* ریسپانسیو */
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .mobile-menu {
+        display: block;
+      }
+      
+      .hero h1 {
+        font-size: 36px;
+      }
+      
+      .hero p {
+        font-size: 18px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      section {
+        padding: 40px 0;
+      }
+      
+      .hero h1 {
+        font-size: 32px;
+      }
+      
+      .trainer-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- هدر -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">SAM <span>FIT</span></a>
+        <ul class="nav-links">
+          <li><a href="#home">خانه</a></li>
+          <li><a href="#plans">پلن‌ها</a></li>
+          <li><a href="#trainers">مربیان</a></li>
+          <li><a href="#services">خدمات</a></li>
+          <li><a href="#contact">تماس</a></li>
+        </ul>
+        <div class="mobile-menu">
+          <i class="fas fa-bars"></i>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- بخش هیرو -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <h1>باشگاه اختصاصی Sam Fit</h1>
+        <p>مکانی برای رسیدن به بهترین نسخه از خودتان با امکانات VIP و مربیان حرفه‌ای</p>
+        <a href="#plans" class="btn">مشاهده پلن‌ها</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش پلن‌ها -->
+  <section class="plans" id="plans">
+    <div class="container">
+      <h2 class="text-center">پلن‌های عضویت VIP</h2>
+      <p class="text-center">با انتخاب هر یک از پلن‌های زیر می‌توانید از تمام امکانات باشگاه استفاده کنید</p>
+      
+      <div class="plans-container">
+        <!-- پلن 1 -->
+        <div class="plan">
+          <div class="badge">اشتراک 1 ساله</div>
+          <h3>شعبه الماس - پلن VIP</h3>
+          <div class="price">195,000,000 تومان</div>
+          <button class="btn">ثبت نام</button>
+          <div class="details">
+            <p>👑 نوع پلن: VIP</p>
+            <p>📅 مدت: 365 روز</p>
+            <p>⏳ مدت زمان دوره: 1 ساله</p>
+            <p>⚡ تعداد جلسات: نامحدود</p>
+          </div>
+        </div>
+
+        <!-- پلن 2 -->
+        <div class="plan">
+          <div class="badge">اشتراک 6 ماهه</div>
+          <h3>شعبه الماس - پلن VIP</h3>
+          <div class="price">110,000,000 تومان</div>
+          <button class="btn">ثبت نام</button>
+          <div class="details">
+            <p>👑 نوع پلن: VIP</p>
+            <p>📅 مدت: 180 روز</p>
+            <p>⏳ مدت زمان دوره: 6 ماهه</p>
+            <p>⚡ تعداد جلسات: نامحدود</p>
+          </div>
+        </div>
+
+        <!-- پلن 3 -->
+        <div class="plan">
+          <div class="badge">اشتراک 3 ماهه</div>
+          <h3>شعبه الماس - پلن VIP</h3>
+          <div class="price">60,000,000 تومان</div>
+          <button class="btn">ثبت نام</button>
+          <div class="details">
+            <p>👑 نوع پلن: VIP</p>
+            <p>📅 مدت: 90 روز</p>
+            <p>⏳ مدت زمان دوره: 3 ماهه</p>
+            <p>⚡ تعداد جلسات: 36 جلسه</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش مربیان -->
+  <section class="trainers" id="trainers">
+    <div class="container">
+      <h2 class="text-center">مربیان حرفه‌ای ما</h2>
+      <p class="text-center">با بهترین مربیان ایران برای رسیدن به اندام ایده‌آل خود</p>
+      
+      <div class="trainer-card" id="trainerCard">
+        <img id="trainerImg" src="https://i.postimg.cc/N2MgJ91x/1000021508-removebg-preview.png" alt="مربی">
+        <div class="trainer-name" id="trainerName">پیمان رجبی</div>
+        <div class="trainer-info" id="trainerInfo">
+          <ul>
+            <li>فوق لیسانس تربیت بدنی و علوم ورزشی دانشگاه تهران</li>
+            <li>مدرک مربیگری بین‌المللی فیتنس IFBB</li>
+            <li>مدرک درجه ۲ و ۳ فدراسیون پرورش اندام</li>
+            <li>مربیگری فیتنس فیزیک درجه ۳ فدراسیون پرورش اندام</li>
+          </ul>
+        </div>
+
+        <div class="nav-buttons">
+          <button onclick="prevTrainer()">◀ قبلی</button>
+          <button onclick="nextTrainer()">بعدی ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش خدمات -->
+  <section id="services">
+    <div class="container">
+      <h2 class="text-center">خدمات ویژه باشگاه</h2>
+      <p class="text-center">امکانات منحصر به فردی که در Sam Fit در اختیار شما قرار می‌گیرد</p>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-dumbbell"></i>
+          </div>
+          <h3>مربی اختصاصی</h3>
+          <p>مربیان حرفه‌ای با برنامه تمرینی شخصی‌سازی شده برای هر عضو</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-spa"></i>
+          </div>
+          <h3>خدمات ویژه</h3>
+          <p>آرایشگاه مردانه، ماساژ حرفه‌ای، سولاریوم و سایر خدمات لوکس</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <h3>رختکن‌های VIP</h3>
+          <p>رختکن‌های خصوصی با امکانات کامل و لوازم بهداشتی باکیفیت</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-gamepad"></i>
+          </div>
+          <h3>سالن بازی</h3>
+          <p>پینگ پنگ، بیلیارد و سایر امکانات تفریحی برای زمان استراحت</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <h3>آکادمی سلامت</h3>
+          <p>برنامه‌های تخصصی تناسب اندام و مشاوره تغذیه با متخصصین</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h3>بوفه سلامت</h3>
+          <p>سرویس نوشیدنی‌ها و میان‌وعده‌های سالم و انرژی‌زا</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش تماس -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="text-center">تماس با ما</h2>
+      <p class="text-center">برای دریافت اطلاعات بیشتر و مشاوره رایگان با ما در تماس باشید</p>
+      
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>اطلاعات تماس</h3>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt contact-icon"></i>
+            <p>تهران، خیابان ولیعصر، پلاک ۱۲۳۴</p>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone contact-icon"></i>
+            <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope contact-icon"></i>
+            <p>info@samfitgym.com</p>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock contact-icon"></i>
+            <p>شنبه تا پنجشنبه: ۶ صبح تا ۱۲ شب<br>جمعه: ۸ صبح تا ۱۰ شب</p>
+          </div>
+        </div>
+        
+        <div class="contact-info">
+          <h3>ارسال پیام</h3>
+          <form class="contact-form">
+            <input type="text" placeholder="نام شما" required>
+            <input type="email" placeholder="ایمیل شما" required>
+            <input type="tel" placeholder="شماره تماس">
+            <textarea placeholder="پیام شما" required></textarea>
+            <button type="submit" class="btn">ارسال پیام</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- فوتر -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>درباره ما</h3>
+          <p>باشگاه Sam Fit با بیش از ۱۰ سال سابقه، ارائه‌دهنده خدمات حرفه‌ای در زمینه تناسب اندام و سلامت با استانداردهای بین‌المللی است.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-column">
+          <h3>لینک‌های سریع</h3>
+          <ul class="footer-links">
+            <li><a href="#home">خانه</a></li>
+            <li><a href="#plans">پلن‌ها</a></li>
+            <li><a href="#trainers">مربیان</a></li>
+            <li><a href="#services">خدمات</a></li>
+            <li><a href="#contact">تماس</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>شعبه‌ها</h3>
+          <ul class="footer-links">
+            <li><a href="#">شعبه الماس (مرکزی)</a></li>
+            <li><a href="#">شعبه تجریش</a></li>
+            <li><a href="#">شعبه فرمانیه</a></li>
+            <li><a href="#">شعبه پاسداران</a></li>
+            <li><a href="#">شعبه اکباتان</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>تمامی حقوق مادی و معنوی این وبسایت متعلق به باشگاه Sam Fit می‌باشد. © ۱۴۰۲</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // اسکریپت مربیان
+    const trainers = [
+      {
+        img: "https://i.postimg.cc/N2MgJ91x/1000021508-removebg-preview.png",
+        name: "پیمان رجبی",
+        info: `
+          <ul>
+            <li>فوق لیسانس تربیت بدنی و علوم ورزشی دانشگاه تهران</li>
+            <li>مدرک مربیگری بین‌المللی فیتنس IFBB</li>
+            <li>مدرک درجه ۲ و ۳ فدراسیون پرورش اندام</li>
+            <li>مربیگری فیتنس فیزیک درجه ۳ فدراسیون پرورش اندام</li>
+          </ul>
+        `
+      },
+      {
+        img: "https://i.postimg.cc/Yq5fKc7F/coach2.jpg",
+        name: "علی رضایی",
+        info: `
+          <ul>
+            <li>مدرک مربیگری پرورش اندام</li>
+            <li>قهرمان چندین دوره فیزیک کشوری</li>
+            <li>۱۰ سال سابقه مربیگری</li>
+          </ul>
+        `
+      },
+      {
+        img: "https://i.postimg.cc/9F0Y0F3G/coach3.jpg",
+        name: "نرگس محمدی",
+        info: `
+          <ul>
+            <li>کارشناس ارشد فیزیولوژی ورزشی</li>
+            <li>مربی تخصصی بانوان</li>
+            <li>متخصص در تمرینات اصلاحی</li>
+            <li>۸ سال سابقه مربیگری</li>
+          </ul>
+        `
+      }
+    ];
+
+    let currentIndex = 0;
+
+    function showTrainer(index) {
+      const card = document.getElementById("trainerCard");
+      card.classList.add("hidden");
+
+      setTimeout(() => {
+        const trainer = trainers[index];
+        document.getElementById("trainerImg").src = trainer.img;
+        document.getElementById("trainerName").textContent = trainer.name;
+        document.getElementById("trainerInfo").innerHTML = trainer.info;
+        card.classList.remove("hidden");
+      }, 600);
+    }
+
+    function nextTrainer() {
+      currentIndex = (currentIndex + 1) % trainers.length;
+      showTrainer(currentIndex);
+    }
+
+    function prevTrainer() {
+      currentIndex = (currentIndex - 1 + trainers.length) % trainers.length;
+      showTrainer(currentIndex);
+    }
+
+    // اسکریپت منوی موبایل
+    document.querySelector('.mobile-menu').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // اسکریپت اسکرول نرم
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
